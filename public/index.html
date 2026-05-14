@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wishlist Catalog</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="site-title">Wishlist Catalog</h1>
+        <p class="site-tagline">Browse products and save what you like—no checkout.</p>
+        <nav class="user-nav" aria-label="Account">
+          <span id="nav-guest" class="nav-cluster" hidden>
+            <span class="nav-label" id="guest-label">You are not signed in.</span>
+            <button type="button" class="btn btn-secondary" id="btn-show-register" aria-expanded="false" aria-controls="auth-panel">
+              Create account
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-show-login" aria-expanded="false" aria-controls="auth-panel">Sign in</button>
+          </span>
+          <span id="nav-user" class="nav-cluster" hidden>
+            <span class="nav-label">Signed in as <strong id="nav-username"></strong></span>
+            <button type="button" class="btn btn-secondary" id="btn-logout">Sign out</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <div id="live-region" class="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="message-banner" class="message-banner" role="alert" hidden></div>
+
+    <main id="main-content" class="main-content">
+      <section id="auth-panel" class="card auth-panel" aria-labelledby="auth-heading" hidden>
+        <h2 id="auth-heading" class="card-title">Account</h2>
+        <div class="tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" id="tab-register" class="tab" aria-selected="true" aria-controls="panel-register">Register</button>
+          <button type="button" role="tab" id="tab-login" class="tab" aria-selected="false" aria-controls="panel-login">Sign in</button>
+        </div>
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="tab-panel">
+          <form id="form-register" class="stack-form" novalidate>
+            <div class="field">
+              <label for="reg-username">Username</label>
+              <input id="reg-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" />
+              <p class="hint">3–32 characters: letters, numbers, underscores.</p>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" />
+              <p class="hint">At least 8 characters.</p>
+            </div>
+            <button type="submit" class="btn btn-primary">Create account</button>
+          </form>
+        </div>
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="tab-panel" hidden>
+          <form id="form-login" class="stack-form" novalidate>
+            <div class="field">
+              <label for="login-username">Username</label>
+              <input id="login-username" name="username" type="text" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Sign in</button>
+          </form>
+        </div>
+        <button type="button" class="btn btn-ghost close-panel" id="btn-close-auth">Close</button>
+      </section>
+
+      <section class="card" aria-labelledby="catalog-heading">
+        <div class="card-header-row">
+          <h2 id="catalog-heading" class="card-title">Products</h2>
+        </div>
+        <form id="catalog-controls" class="catalog-controls" aria-label="Sort and filter products">
+          <div class="control-row">
+            <div class="field inline">
+              <label for="sort-by">Sort by</label>
+              <select id="sort-by" name="sort">
+                <option value="name">Name</option>
+                <option value="price">Price</option>
+              </select>
+            </div>
+            <div class="field inline">
+              <label for="sort-order">Order</label>
+              <select id="sort-order" name="order">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+              </select>
+            </div>
+            <div class="field inline">
+              <label for="filter-category">Category</label>
+              <select id="filter-category" name="category">
+                <option value="">All categories</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="field inline">
+              <label for="filter-min">Min price</label>
+              <input id="filter-min" name="minPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" />
+            </div>
+            <div class="field inline">
+              <label for="filter-max">Max price</label>
+              <input id="filter-max" name="maxPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Any" />
+            </div>
+            <button type="submit" class="btn btn-secondary">Apply</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-filters">Reset filters</button>
+          </div>
+        </form>
+        <p id="catalog-status" class="status-text" role="status"></p>
+        <ul id="product-list" class="product-list"></ul>
+      </section>
+
+      <section id="wishlist-section" class="card" aria-labelledby="wishlist-heading" hidden>
+        <h2 id="wishlist-heading" class="card-title">Your wishlist</h2>
+        <p id="wishlist-derived" class="derived-line" aria-live="polite"></p>
+        <p id="wishlist-status" class="status-text" role="status"></p>
+        <ul id="wishlist-list" class="wishlist-list"></ul>
+        <div class="wishlist-actions" id="wishlist-actions" hidden>
+          <button type="button" class="btn btn-primary" id="btn-save-wishlist">Save changes</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>CPSC final project — client/server/MongoDB wishlist demo.</p>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
